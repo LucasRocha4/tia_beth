@@ -1,0 +1,240 @@
+<style>
+    /* Container relativo para posicionar o bolo absoluto dentro dele */
+    #card-sobre {
+        /* Garante que o bolo não saia "voando" para fora do card */
+        overflow: visible; 
+    }
+
+    /* Layout do Texto */
+    .about-content {
+        text-align: left;
+        max-width: 500px;
+        padding: 0 20px;
+    }
+
+    .mini-label {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--title-color);
+        opacity: 0.7;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .about-title {
+        font-family: 'Dancing Script', cursive;
+        font-size: 3.5rem;
+        color: var(--title-color);
+        margin-bottom: 20px;
+        line-height: 1;
+    }
+
+    .about-text {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1rem;
+        line-height: 1.7;
+        color: #555;
+        margin-bottom: 15px;
+        text-align: justify;
+    }
+
+    /* --- O BOLO NO CANTO (CSS ART) --- */
+    .cake-corner-wrapper {
+        position: absolute;
+        top: -40px;
+        right: -30px;
+        /* Pequeno e na Diagonal */
+        transform: rotate(15deg) scale(0.6); 
+        cursor: pointer;
+        z-index: 20;
+        transition: transform 0.1s;
+    }
+
+    .cake-corner-wrapper:active {
+        transform: rotate(15deg) scale(0.55); /* Leve aperto ao clicar */
+    }
+
+    /* O Desenho do Bolo */
+    .cake-art {
+        width: 120px;
+        height: 100px;
+        position: relative;
+        /* Transição suave para as mordidas */
+        transition: -webkit-mask-image 0.2s, mask-image 0.2s;
+    }
+
+    /* Massa e Recheio */
+    .cake-base {
+        width: 100%;
+        height: 70px;
+        background: #fceceb;
+        border: 4px solid var(--title-color);
+        border-radius: 10px;
+        position: absolute;
+        bottom: 0;
+        overflow: hidden;
+    }
+    .filling-line {
+        width: 100%;
+        height: 8px;
+        background: var(--title-color);
+        opacity: 0.2;
+        position: absolute;
+        top: 50%;
+    }
+
+    /* Cobertura */
+    .icing-top {
+        width: 130px;
+        height: 30px;
+        background: var(--title-color);
+        border-radius: 20px;
+        position: absolute;
+        top: 10px;
+        left: -5px;
+    }
+    .cherry-top {
+        width: 30px;
+        height: 30px;
+        background: #ff4757;
+        border: 3px solid var(--title-color);
+        border-radius: 50%;
+        position: absolute;
+        top: -10px;
+        left: 45px;
+    }
+
+    /* --- AS MORDIDAS (MÁSCARAS) --- */
+    /* A mágica acontece aqui: usamos gradientes radiais para criar "buracos" */
+    
+    /* Estado 1: Uma mordida no canto */
+    .cake-art.bite-1 {
+        -webkit-mask-image: radial-gradient(circle at 100% 0%, transparent 25%, black 26%);
+        mask-image: radial-gradient(circle at 100% 0%, transparent 25%, black 26%);
+    }
+
+    /* Estado 2: Duas mordidas */
+    .cake-art.bite-2 {
+        -webkit-mask-image: 
+            radial-gradient(circle at 100% 0%, transparent 25%, black 26%),
+            radial-gradient(circle at 100% 60%, transparent 30%, black 31%);
+        mask-image: 
+            radial-gradient(circle at 100% 0%, transparent 25%, black 26%),
+            radial-gradient(circle at 100% 60%, transparent 30%, black 31%);
+        /* Para combinar multiplas mascaras: */
+        mask-composite: exclude; 
+        -webkit-mask-composite: destination-out;
+    }
+
+    /* Estado 3: Três mordidas (quase acabou) */
+    .cake-art.bite-3 {
+        -webkit-mask-image: 
+            radial-gradient(circle at 90% 10%, transparent 35%, black 36%),
+            radial-gradient(circle at 90% 70%, transparent 35%, black 36%),
+            radial-gradient(circle at 20% 20%, transparent 30%, black 31%);
+        mask-image: ...; /* Simplificado para brevidade, o JS controla melhor se escondermos */
+        opacity: 0.5;
+    }
+
+    /* MIGALHAS (Aparecem no final) */
+    .crumbs {
+        display: none; /* Escondido por padrão */
+        font-size: 2rem;
+        color: var(--title-color);
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        transform: rotate(-15deg);
+    }
+    .crumbs.show { display: block; animation: fade-in 0.5s; }
+
+    /* Dica Flutuante */
+    .eat-me-hint {
+        position: absolute;
+        top: -50px;
+        right: 0px;
+        font-size: 0.7rem;
+        font-family: 'Montserrat', sans-serif;
+        background: #fff;
+        padding: 2px 8px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        transform: rotate(15deg);
+        pointer-events: none;
+        opacity: 0.8;
+    }
+
+    @keyframes fade-in { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+</style>
+
+<section class="page-card" id="card-sobre">
+    
+    <div class="about-content">
+        <span class="mini-label">Sobre Nós</span>
+        <h2 class="about-title">Nossa História</h2>
+        
+        <p class="about-text">
+            Era uma vez, em uma cozinha pequena repleta de farinha e sonhos, nasceu a vontade de adoçar o mundo. 
+            O que começou como um passatempo de domingo transformou-se em uma missão: resgatar o sabor da infância em cada mordida.
+        </p>
+        <p class="about-text">
+            Acreditamos que um doce não é apenas açúcar; é um abraço em forma de comida. 
+            Utilizamos ingredientes selecionados e receitas que atravessaram gerações, mantendo viva a tradição da doçaria artesanal com um toque moderno.
+        </p>
+    </div>
+
+    <div class="cake-corner-wrapper" onclick="takeBite(this)">
+        
+        <div class="cake-art" id="the-cake">
+            <div class="icing-top"></div>
+            <div class="cherry-top"></div>
+            <div class="cake-base">
+                <div class="filling-line"></div>
+            </div>
+        </div>
+
+        <div class="crumbs" id="the-crumbs">
+            ✨😋✨
+        </div>
+    </div>
+
+    <script>
+        let biteCount = 0;
+        
+        function takeBite(wrapper) {
+            const cake = wrapper.querySelector('#the-cake');
+            const crumbs = wrapper.querySelector('#the-crumbs');
+            const hint = wrapper.querySelector('.eat-me-hint');
+
+            biteCount++;
+
+            // Som de mordida (opcional visualmente: o bolo treme)
+            wrapper.style.transform = "rotate(15deg) scale(0.55)";
+            setTimeout(() => wrapper.style.transform = "rotate(15deg) scale(0.6)", 100);
+
+            if (biteCount === 1) {
+                cake.classList.add('bite-1');
+                hint.innerText = "Nham!";
+            } else if (biteCount === 2) {
+                cake.classList.add('bite-2');
+                hint.innerText = "Mais!";
+            } else if (biteCount === 3) {
+                // Última mordida: some o bolo, aparecem migalhas
+                cake.style.opacity = '0';
+                cake.style.transform = 'scale(0)';
+                crumbs.classList.add('show');
+                hint.innerText = "Acabou :(";
+            } else {
+                // Reset (opcional, se quiser que o bolo volte)
+                biteCount = 0;
+                cake.classList.remove('bite-1', 'bite-2');
+                cake.style.opacity = '1';
+                cake.style.transform = 'scale(1)';
+                crumbs.classList.remove('show');
+                hint.innerText = "Me coma!";
+            }
+        }
+    </script>
+</section>

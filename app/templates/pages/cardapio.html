@@ -1,0 +1,304 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio | Doceria Tia Beth</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@300;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #F9E4E6;       
+            --title-color: #763233;    
+            --accent-color: #d65a5b;
+            --font-title: 'Dancing Script', cursive;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at center, #fff0f2 0%, #F9E4E6 80%);
+            background-attachment: fixed;
+            font-family: var(--font-body);
+            color: var(--title-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- CABEÇALHO DO MENU --- */
+        .menu-header {
+            text-align: center;
+            padding: 120px 20px 40px; /* Espaço extra no topo por causa do navbar fixo */
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+        }
+
+        .menu-title {
+            font-family: var(--font-title);
+            font-size: 4rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0px rgba(255,255,255,0.8);
+        }
+
+        .menu-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- BOTÕES DE FILTRO --- */
+        .filters-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+            padding: 0 20px;
+        }
+
+        .filter-btn {
+            background: rgba(255,255,255,0.6);
+            border: 2px solid var(--title-color);
+            color: var(--title-color);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-family: var(--font-body);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--title-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(118, 50, 51, 0.2);
+        }
+
+        /* --- GRID DE PRODUTOS --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 100px;
+        }
+
+        .menu-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(118, 50, 51, 0.05);
+            transition: transform 0.3s, opacity 0.3s;
+            border: 1px solid rgba(118, 50, 51, 0.1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(118, 50, 51, 0.15);
+        }
+
+        /* Imagem do Card */
+        .card-img-box {
+            height: 220px;
+            background: #fceceb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .menu-card:hover .card-img { transform: scale(1.1); }
+
+        .card-emoji { font-size: 5rem; }
+
+        /* Tag de Categoria flutuante */
+        .category-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.95);
+            color: var(--title-color);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            z-index: 2;
+        }
+
+        /* Conteúdo Interno */
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--title-color);
+            line-height: 1.2;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            flex-grow: 1; /* Empurra o footer para baixo */
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px dashed #eee;
+            padding-top: 15px;
+            margin-top: auto;
+        }
+
+        .card-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--accent-color);
+        }
+
+        .btn-details {
+            text-decoration: none;
+            background: var(--title-color);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background 0.2s;
+        }
+        .btn-details:hover { background: #8e3b3c; }
+
+        /* Animações de Filtro */
+        .hide { display: none; }
+        .show { animation: fadeIn 0.5s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .menu-title { font-size: 3rem; }
+            .filters-container { gap: 10px; }
+            .filter-btn { padding: 8px 15px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    {% include 'pages/navbar.html' %}
+
+    <div class="menu-header">
+        <h1 class="menu-title">Nosso Cardápio</h1>
+        <p class="menu-subtitle">Explore nossa seleção de doces artesanais feitos com muito carinho e os melhores ingredientes.</p>
+    </div>
+
+    <div class="filters-container">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="Bolos">Bolos</button>
+        <button class="filter-btn" data-filter="Donuts">Donuts</button>
+        <button class="filter-btn" data-filter="Cupcakes">Cupcakes</button>
+        <button class="filter-btn" data-filter="Cookies">Cookies</button>
+    </div>
+
+    <div class="menu-grid">
+        
+        {% for produto in produtos %}
+        <div class="menu-card" data-category="{{ produto.categoria }}">
+            
+            <div class="card-img-box">
+                <span class="category-tag">{{ produto.categoria|default:"Doce" }}</span>
+                
+                {% if "http" in produto.imagem_url or "/static" in produto.imagem_url %}
+                    <img src="{{ produto.imagem_url }}" alt="{{ produto.nome }}" class="card-img">
+                {% else %}
+                    <span class="card-emoji">{{ produto.imagem_url }}</span>
+                {% endif %}
+            </div>
+
+            <div class="card-content">
+                <h3 class="card-title">{{ produto.nome }}</h3>
+                <p class="card-desc">{{ produto.descricao|truncatechars:70 }}</p>
+                
+                <div class="card-footer">
+                    <span class="card-price">R$ {{ produto.preco }}</span>
+                    <a href="{% url 'product_detail' produto.id %}" class="btn-details">
+                        Ver Detalhes <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        {% empty %}
+            <div style="grid-column: 1/-1; text-align: center; padding: 60px; color: #888;">
+                <i class="fas fa-cookie-bite" style="font-size: 3rem; margin-bottom: 20px; color: #ccc;"></i>
+                <p style="font-size: 1.2rem;">Ops! Nenhuma delícia cadastrada no momento.</p>
+            </div>
+        {% endfor %}
+
+    </div>
+
+    <script>
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.menu-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 1. Atualiza visual dos botões
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                // 2. Filtra os cards
+                cards.forEach(card => {
+                    // Pega a categoria do card (ou assume 'Outros' se estiver vazia)
+                    const category = card.getAttribute('data-category') || 'Outros';
+
+                    if (filterValue === 'all' || category === filterValue) {
+                        card.classList.remove('hide');
+                        card.classList.add('show');
+                    } else {
+                        card.classList.add('hide');
+                        card.classList.remove('show');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

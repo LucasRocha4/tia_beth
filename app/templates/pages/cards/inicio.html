@@ -1,0 +1,197 @@
+<style>
+    /* Fontes: Cursiva leve para o título, Sans Serif limpa para o resto */
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&family=Montserrat:wght@300;400;500&display=swap');
+
+    /* Container Interno para organizar Esquerda/Direita */
+    .home-layout {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        height: 100%;
+        gap: 40px;
+        text-align: left; /* Força o alinhamento à esquerda */
+        padding: 0 20px;
+    }
+
+    /* --- LADO ESQUERDO: TEXTO --- */
+    .text-side {
+        flex: 1; /* Ocupa metade do espaço */
+        z-index: 10; /* Fica acima se algo sobrepor */
+    }
+
+    .mini-label {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.85rem;
+        letter-spacing: 0.2em; /* Espaçamento chique */
+        text-transform: uppercase;
+        color: var(--title-color);
+        opacity: 0.7;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    .delicate-title {
+        font-family: 'Dancing Script', cursive;
+        font-size: 4.5rem;
+        color: var(--title-color);
+        line-height: 1.1;
+        margin-bottom: 20px;
+        font-weight: 600;
+        /* Sombra suave e clara */
+        text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.5);
+    }
+
+    .clean-desc {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1rem;
+        line-height: 1.8;
+        color: #555;
+        font-weight: 400;
+        max-width: 400px; /* Limita a largura para leitura confortável */
+        margin-bottom: 30px;
+    }
+
+    /* Botão Minimalista (apenas contorno) */
+    .btn-minimal {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 25px;
+        border: 1px solid var(--title-color);
+        border-radius: 50px;
+        color: var(--title-color);
+        text-decoration: none;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        background: transparent;
+    }
+
+    .btn-minimal:hover {
+        background: var(--title-color);
+        color: white;
+        transform: translateX(5px);
+    }
+
+    /* --- LADO DIREITO: POLAROID --- */
+    .visual-side {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .polaroid {
+        background: #fff;
+        /* Padding assimétrico cria o efeito polaroid (fundo maior embaixo) */
+        padding: 15px 15px 60px 15px; 
+        box-shadow: 0 10px 25px rgba(118, 50, 51, 0.15);
+        transform: rotate(-3deg); /* A rotação charmosa */
+        transition: transform 0.4s ease;
+        width: 320px;
+        position: relative;
+    }
+
+    .polaroid:hover {
+        transform: rotate(0deg) scale(1.02); /* Endireita ao passar o mouse */
+        z-index: 15;
+    }
+
+    /* O Espaço da Imagem (Cinza para você substituir depois) */
+    .polaroid-img-box {
+        width: 100%;
+        aspect-ratio: 1 / 1; /* Garante que seja quadrado */
+        background-color: #eee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        color: #aaa;
+        font-size: 3rem;
+        position: relative;
+    }
+    
+    /* Se você tiver uma imagem real, use a tag img dentro da div acima com width 100% */
+    .polaroid-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Texto "escrito a mão" na polaroid */
+    .polaroid-caption {
+        position: absolute;
+        bottom: 15px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        font-family: 'Dancing Script', cursive;
+        color: #555;
+        font-size: 1.5rem;
+        transform: rotate(-2deg);
+    }
+
+    /* PINO (Opcional - detalhe de fixação) */
+    .pin {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 15px;
+        height: 15px;
+        background: #d14648;
+        border-radius: 50%;
+        box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        z-index: 20;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+        .home-layout {
+            flex-direction: column-reverse; /* Inverte: Imagem em cima, texto em baixo */
+            justify-content: center;
+            text-align: center;
+            gap: 20px;
+        }
+        .text-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .delicate-title { font-size: 3rem; }
+        .polaroid { width: 220px; padding: 10px 10px 40px 10px; }
+        .polaroid-caption { font-size: 1.2rem; }
+    }
+</style>
+
+<section class="page-card" id="card-home">
+    <div class="home-layout">
+        
+        <div class="text-side">
+            <span class="mini-label">Projeto Cepro • Fictício</span>
+            <h1 class="delicate-title">Doceria<br>Tia Beth</h1>
+            <p class="clean-desc">
+                Bem-vindo ao nosso cantinho doce. Um projeto desenvolvido com carinho para simular a experiência de uma doceria real, unindo tecnologia e sabor.
+            </p>
+            
+            <a href="#" onclick="document.getElementById('slider').scrollLeft += 400; return false;" class="btn-minimal">
+                Conheça a História <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="visual-side">
+            <div class="polaroid">
+                <div class="pin"></div>
+                
+                <div class="polaroid-img-box">
+                    <i class="fas fa-camera"></i>
+                </div>
+                
+                <div class="polaroid-caption">Doce Começo...</div>
+            </div>
+        </div>
+
+    </div>
+</section>

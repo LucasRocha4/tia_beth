@@ -1,0 +1,252 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Doceria Tia Beth</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #F9E4E6;       
+            --title-color: #763233;    
+            --input-bg: #fff0f2;
+            --font-title: 'Dancing Script', cursive;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at center, #fff0f2 0%, #F9E4E6 80%);
+            font-family: var(--font-body);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Elementos Decorativos de Fundo (Bolhas flutuantes) */
+        .decoration {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float-bg 6s infinite ease-in-out;
+            z-index: 0;
+        }
+        .dec-1 { width: 100px; height: 100px; background: #ffc2c2; top: 10%; left: 10%; animation-delay: 0s; }
+        .dec-2 { width: 150px; height: 150px; background: #fff; bottom: 15%; right: 10%; animation-delay: 2s; }
+        .dec-3 { width: 60px; height: 60px; background: var(--title-color); bottom: 20%; left: 20%; opacity: 0.1; animation-delay: 4s; }
+
+        @keyframes float-bg {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* --- O CARD DE LOGIN --- */
+        .login-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px); /* Efeito de vidro */
+            padding: 40px 50px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(118, 50, 51, 0.1);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            
+            /* Animação de entrada */
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slide-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        @keyframes slide-up {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cabeçalho do Card */
+        .login-header {
+            margin-bottom: 30px;
+        }
+        
+        .brand-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: bounce-slow 3s infinite;
+        }
+
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .login-title {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            color: var(--title-color);
+            margin-bottom: 5px;
+        }
+
+        .login-subtitle {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* --- FORMULÁRIO --- */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--title-color);
+            margin-bottom: 5px;
+            display: block;
+            margin-left: 10px;
+        }
+
+        .custom-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid transparent;
+            background: var(--input-bg);
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: #555;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .custom-input:focus {
+            background: #fff;
+            border-color: var(--title-color);
+            box-shadow: 0 5px 15px rgba(118, 50, 51, 0.1);
+        }
+
+        /* Botão */
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #763233, #a04546);
+            color: white;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(118, 50, 51, 0.3);
+        }
+
+        .btn-login:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(118, 50, 51, 0.4);
+        }
+
+        /* Links e Rodapé */
+        .form-footer {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #666;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .link-text {
+            color: var(--title-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+        .link-text:hover { opacity: 0.7; text-decoration: underline; }
+
+        .back-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: var(--title-color);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 30px;
+            transition: 0.3s;
+            z-index: 20;
+        }
+        .back-home:hover { background: #fff; }
+
+        /* Ajuste Mobile */
+        @media (max-width: 480px) {
+            .login-card { padding: 30px 25px; max-width: 90%; }
+            .login-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="decoration dec-1"></div>
+    <div class="decoration dec-2"></div>
+    <div class="decoration dec-3"></div>
+
+    <a href="/" class="back-home">
+        <i class="fas fa-arrow-left"></i> Voltar
+    </a>
+
+    <div class="login-card">
+        
+        <div class="login-header">
+            <div class="brand-icon">🧁</div>
+            <h1 class="login-title">Bem-vindo(a)!</h1>
+            <p class="login-subtitle">Entre para gerenciar as doçuras.</p>
+        </div>
+
+        <form method="POST" action="">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="username" class="input-label">Usuário ou E-mail</label>
+                <input type="text" id="username" name="username" class="custom-input" placeholder="Digite seu usuário" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="input-label">Senha</label>
+                <input type="password" id="password" name="password" class="custom-input" placeholder="••••••••" required>
+            </div>
+
+            <div class="form-footer" style="margin-bottom: 20px; margin-top: 5px;">
+                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                    <input type="checkbox" style="accent-color: var(--title-color);"> Lembrar de mim
+                </label>
+                <a href="#" class="link-text">Esqueceu a senha?</a>
+            </div>
+
+            <button type="submit" class="btn-login">Entrar</button>
+
+            <div style="margin-top: 20px; font-size: 0.85rem; color: #666;">
+                Ainda não tem conta? <a href="{% url 'registering' %}" class="link-text">Cadastre-se</a>
+            </div>
+        </form>
+
+    </div>
+
+</body>
+</html>

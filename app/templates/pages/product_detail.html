@@ -1,0 +1,356 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.nome|default:"Detalhes do Produto" }} | Tia Beth</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@300;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #F9E4E6;       
+            --title-color: #763233;    
+            --accent-color: #d65a5b;
+            --font-title: 'Dancing Script', cursive;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at center, #fff0f2 0%, #F9E4E6 80%);
+            font-family: var(--font-body);
+            color: var(--title-color);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* Botão Voltar Flutuante */
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            text-decoration: none;
+            color: var(--title-color);
+            font-weight: 700;
+            background: rgba(255,255,255,0.6);
+            padding: 10px 25px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .back-btn:hover { background: #fff; transform: translateX(-5px); }
+
+        /* --- O CARD DO PRODUTO (GLASS) --- */
+        .product-card-container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(118, 50, 51, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            width: 100%;
+            max-width: 1000px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Dividido ao meio */
+            animation: fade-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- COLUNA ESQUERDA: VISUAL --- */
+        .product-visual {
+            background: radial-gradient(circle at center, #fff 0%, #ffeae3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 400px;
+            padding: 40px;
+        }
+
+        .product-visual::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(118, 50, 51, 0.05);
+            border-radius: 50%;
+            animation: pulse-visual 4s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes pulse-visual {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .big-icon {
+            font-size: 10rem;
+            filter: drop-shadow(0 20px 20px rgba(0,0,0,0.15));
+            z-index: 2;
+            transition: transform 0.3s;
+        }
+
+        .product-full-image {
+            width: 100%;
+            height: 100%;
+            max-width: 400px;
+            max-height: 400px;
+            object-fit: cover; 
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(118, 50, 51, 0.2);
+            z-index: 2;
+            transition: transform 0.4s ease;
+        }
+        
+        .product-visual:hover .product-full-image,
+        .product-visual:hover .big-icon {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        /* --- COLUNA DIREITA: DETALHES --- */
+        .product-details {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .breadcrumb {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #999;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        /* Estilo novo para o link do breadcrumb */
+        .breadcrumb-link {
+            text-decoration: none;
+            color: inherit; /* Mantém a cor cinza */
+            transition: color 0.3s;
+            border-bottom: 1px solid transparent;
+        }
+        .breadcrumb-link:hover {
+            color: var(--title-color);
+            border-bottom: 1px solid var(--title-color);
+        }
+
+        h1 {
+            font-family: var(--font-title);
+            font-size: 4rem;
+            line-height: 1;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px rgba(255,255,255,0.8);
+        }
+
+        .price-tag {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .info-pills {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .pill {
+            background: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--title-color);
+            border: 1px solid rgba(118, 50, 51, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- CONTROLES DE COMPRA --- */
+        .purchase-row {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .qty-selector {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-radius: 30px;
+            padding: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: transparent;
+            color: var(--title-color);
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+        .qty-btn:hover { background: #f0f0f0; }
+
+        .qty-input {
+            width: 40px;
+            border: none;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: var(--font-body);
+            color: var(--title-color);
+            background: transparent;
+        }
+        
+        .qty-input::-webkit-outer-spin-button,
+        .qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+        .btn-add {
+            flex: 1;
+            background: var(--title-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 10px 20px rgba(118, 50, 51, 0.2);
+        }
+
+        .btn-add:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(118, 50, 51, 0.3);
+        }
+        
+        .btn-add:active { transform: scale(0.98); }
+
+        @media (max-width: 900px) {
+            .product-card-container { grid-template-columns: 1fr; max-width: 500px; }
+            .product-visual { min-height: 300px; padding: 20px; }
+            .product-details { padding: 30px; }
+            h1 { font-size: 3rem; }
+            .big-icon { font-size: 8rem; }
+            .purchase-row { flex-direction: column; align-items: stretch; }
+            .qty-selector { justify-content: space-between; padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="/" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Voltar
+    </a>
+
+    <div class="product-card-container">
+        
+        <div class="product-visual">
+            {% if "http" in product.imagem_url or "/static" in product.imagem_url %}
+                <img src="{{ product.imagem_url }}" alt="{{ product.nome }}" class="product-full-image">
+            {% else %}
+                <div class="big-icon">{{ product.imagem_url }}</div>
+            {% endif %}
+        </div>
+
+        <div class="product-details">
+            <div class="breadcrumb">
+                <a href="{% url 'cardapio' %}" class="breadcrumb-link">Cardápio</a> 
+                > {{ product.categoria|default:"Doces" }}
+            </div>
+            
+            <h1>{{ product.nome }}</h1>
+            <span class="price-tag">R$ {{ product.preco }}</span>
+
+            <div class="info-pills">
+                <div class="pill"><i class="fas fa-weight-hanging"></i> 200g</div> 
+                <div class="pill"><i class="fas fa-star"></i> Mais Vendido</div>
+                <div class="pill"><i class="fas fa-heart"></i> Feito com Amor</div>
+            </div>
+
+            <p class="description">
+                {{ product.descricao }}
+            </p>
+
+            <form id="add-to-cart-form">
+                <div class="purchase-row">
+                    <div class="qty-selector">
+                        <button type="button" class="qty-btn" onclick="updateQty(-1)">-</button>
+                        <input type="number" id="qty" name="quantity" value="1" min="1" class="qty-input" readonly>
+                        <button type="button" class="qty-btn" onclick="updateQty(1)">+</button>
+                    </div>
+
+                    <button type="button" class="btn-add" onclick="addToCart()">
+                        <i class="fas fa-shopping-bag"></i>
+                        Adicionar à Sacola
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <script>
+        function updateQty(change) {
+            const input = document.getElementById('qty');
+            let val = parseInt(input.value);
+            val += change;
+            if (val < 1) val = 1;
+            input.value = val;
+        }
+
+        function addToCart() {
+            const btn = document.querySelector('.btn-add');
+            const originalContent = btn.innerHTML;
+            
+            btn.style.background = "#4CAF50"; 
+            btn.innerHTML = '<i class="fas fa-check"></i> Adicionado!';
+            
+            console.log("Adicionando produto ID {{ product.id }} ao carrinho...");
+
+            setTimeout(() => {
+                btn.style.background = ""; 
+                btn.innerHTML = originalContent;
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>

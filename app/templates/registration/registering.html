@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | Doceria Tia Beth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* (Seu CSS original aqui...) */
+        :root { --bg-color: #F9E4E6; --title-color: #763233; --input-bg: #fff0f2; --font-title: 'Dancing Script', cursive; --font-body: 'Montserrat', sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-color); font-family: var(--font-body); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .register-card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); padding: 40px 50px; border-radius: 30px; box-shadow: 0 15px 35px rgba(118, 50, 51, 0.1); width: 100%; max-width: 500px; text-align: center; }
+        .register-title { font-family: var(--font-title); font-size: 2.8rem; color: var(--title-color); margin-bottom: 5px; }
+        .form-grid { display: flex; flex-direction: column; gap: 15px; text-align: left; }
+        .input-label { font-size: 0.8rem; font-weight: 600; color: var(--title-color); margin-bottom: 5px; display: block; margin-left: 10px; }
+        .input-wrapper { position: relative; }
+        .input-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--title-color); opacity: 0.5; }
+        .custom-input { width: 100%; padding: 15px 20px 15px 45px; border: 2px solid transparent; background: var(--input-bg); border-radius: 50px; outline: none; transition: 0.3s; }
+        .custom-input:focus { border-color: var(--title-color); background: #fff; }
+        .btn-register { width: 100%; padding: 15px; border: none; border-radius: 50px; background: linear-gradient(45deg, #763233, #a04546); color: white; font-weight: 700; cursor: pointer; margin-top: 15px; }
+        
+        /* Estilo para as mensagens de erro */
+        .error-message {
+            color: #d9534f;
+            font-size: 0.75rem;
+            margin-left: 15px;
+            margin-top: 5px;
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-card">
+        <div class="register-header">
+            <div class="brand-icon">🍰</div>
+            <h1 class="register-title">Crie sua Conta</h1>
+            <p class="register-subtitle">Junte-se à família Tia Beth e receba doçuras.</p>
+        </div>
+
+        <form method="POST" action="">
+            {% csrf_token %}
+            
+            <div class="form-grid">
+                <div>
+                    <label for="username" class="input-label">Nome de Usuário</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="username" name="username" class="custom-input" placeholder="Ex: maria_doces" required>
+                    </div>
+                    {% if form.username.errors %}
+                        <div class="error-message">{{ form.username.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <label for="email" class="input-label">E-mail</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="email" name="email" class="custom-input" placeholder="seu@email.com" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="password1" class="input-label">Senha</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="password1" name="password1" class="custom-input" placeholder="Crie uma senha forte" required>
+                    </div>
+                    {% if form.password1.errors %}
+                        <div class="error-message">{{ form.password1.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <label for="password2" class="input-label">Confirmar Senha</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-check-circle input-icon"></i>
+                        <input type="password" id="password2" name="password2" class="custom-input" placeholder="Repita a senha" required>
+                    </div>
+                    {% if form.password2.errors %}
+                        <div class="error-message">{{ form.password2.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <button type="submit" class="btn-register">Cadastrar</button>
+
+            <div class="login-link" style="margin-top: 20px; font-size: 0.9rem;">
+                Já tem uma conta? <a href="{% url 'login' %}" style="color: var(--title-color); font-weight: 600; text-decoration: none;">Faça Login</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
