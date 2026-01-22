@@ -1,0 +1,285 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Carrinho | Doceria Tia Beth</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@300;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #F9E4E6;       
+            --title-color: #763233;    
+            --accent-color: #d65a5b;
+            --white-alpha: rgba(255, 255, 255, 0.9);
+            --font-title: 'Dancing Script', cursive;
+            --font-body: 'Nunito', sans-serif;
+            --success-color: #4CAF50;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at top left, #fff0f2 0%, #F9E4E6 80%);
+            font-family: var(--font-body);
+            color: var(--title-color);
+            min-height: 100vh;
+        }
+
+        #navbar-wrapper {
+            position: fixed; top: 0; width: 100%; z-index: 9999;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .nav-hidden { transform: translateY(-100%); }
+
+        .profile-wrapper {
+            max-width: 1100px;
+            margin: 100px auto 50px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+
+        /* SIDEBAR */
+        .user-sidebar {
+            background: var(--white-alpha);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(118, 50, 51, 0.05);
+            height: fit-content;
+            position: sticky; top: 100px;
+        }
+
+        .avatar-circle {
+            width: 70px; height: 70px; background: #ffe0e3; border-radius: 50%;
+            margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; color: var(--accent-color); border: 2px solid #fff;
+        }
+
+        .sidebar-status {
+            display: block; width: 100%; padding: 12px; margin-bottom: 8px;
+            background: var(--title-color); color: white;
+            font-weight: 700; border-radius: 12px;
+        }
+
+        .back-link {
+            display: block; margin-top: 15px; color: var(--accent-color);
+            text-decoration: none; font-weight: 700; font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .back-link:hover { opacity: 0.8; transform: translateX(-3px); }
+
+        /* CONTEÚDO PRINCIPAL */
+        .content-card {
+            background: #fff; border-radius: 20px; padding: 35px;
+            box-shadow: 0 10px 25px rgba(118, 50, 51, 0.05);
+        }
+
+        .section-title {
+            font-family: var(--font-title); font-size: 2.5rem; margin-bottom: 20px;
+            border-bottom: 2px dashed #f5f5f5; padding-bottom: 10px;
+        }
+
+        .cart-item {
+            display: flex; align-items: center; padding: 15px 0;
+            border-bottom: 1px solid #f9f9f9;
+        }
+        .item-thumb {
+            width: 60px; height: 60px; border-radius: 10px; background: #fff0f2;
+            margin-right: 15px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+        }
+        .item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .item-details { flex-grow: 1; }
+        .item-name { font-weight: 800; color: var(--title-color); }
+        .item-price { font-weight: 800; color: var(--accent-color); }
+
+        /* --- ANIMAÇÃO DO BOTÃO FINALIZAR --- */
+        .btn-finalizar {
+            position: relative;
+            background: var(--title-color);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 800;
+            margin-top: 15px;
+            font-size: 1rem;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(118, 50, 51, 0.2);
+            overflow: hidden;
+            min-width: 220px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            outline: none;
+        }
+
+        .btn-finalizar .btn-text {
+            transition: opacity 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-finalizar i.check-icon {
+            position: absolute;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.4s ease;
+            font-size: 1.5rem;
+        }
+
+        /* Estado de Sucesso */
+        .btn-finalizar.success {
+            min-width: 55px;
+            width: 55px;
+            padding: 16px 0;
+            background-color: var(--success-color) !important;
+            pointer-events: none;
+        }
+
+        .btn-finalizar.success .btn-text {
+            opacity: 0;
+            display: none;
+        }
+
+        .btn-finalizar.success i.check-icon {
+            opacity: 1;
+            transform: scale(1);
+            position: relative;
+        }
+
+        /* GRID DE SUGESTÕES */
+        .suggestions-area { margin-top: 30px; }
+        .suggestions-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px;
+        }
+        .mini-card {
+            background: white; border-radius: 15px; padding: 12px; text-align: center;
+            border: 1px solid #f5f5f5; transition: 0.3s; text-decoration: none; color: inherit; display: block;
+        }
+        .mini-card:hover { transform: translateY(-3px); border-color: var(--accent-color); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .mini-img { height: 100px; background: #fdf6f7; border-radius: 8px; margin-bottom: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .mini-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        @media (max-width: 850px) {
+            .profile-wrapper { grid-template-columns: 1fr; margin-top: 80px; }
+            .user-sidebar { position: static; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="navbar-wrapper">
+        {% include 'pages/navbar.html' %}
+    </div>
+
+    <div class="profile-wrapper">
+        <aside class="user-sidebar">
+            <div class="avatar-circle"><i class="fas fa-shopping-basket"></i></div>
+            <h2 style="font-family: var(--font-title); font-size: 1.8rem;">Meu Carrinho</h2>
+            <p style="font-size: 0.8rem; opacity: 0.6; margin-bottom: 20px;">Olá, {{ user.username|default:"Visitante" }}</p>
+            
+            <div class="sidebar-status"><i class="fas fa-cart-arrow-down"></i> Em aberto</div>
+            <a href="/cardapio" class="back-link"><i class="fas fa-arrow-left"></i> Adicionar mais doces</a>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-card">
+                <h2 class="section-title">Itens Selecionados</h2>
+                
+                {% if carrinho %}
+                    {% for item in carrinho %}
+                    <div class="cart-item">
+                        <div class="item-thumb">
+                            {% if item.produto.imagem_url %}
+                                <img src="{{ item.produto.imagem_url }}" alt="{{ item.produto.nome }}">
+                            {% else %}
+                                <span style="font-size: 1.5rem;">🧁</span>
+                            {% endif %}
+                        </div>
+                        <div class="item-details">
+                            <span class="item-name">{{ item.produto.nome }}</span>
+                            <small>{{ item.quantidade }}x R$ {{ item.preco_unitario }}</small>
+                        </div>
+                        <div class="item-price">R$ {{ item.subtotal }}</div>
+                    </div>
+                    {% endfor %}
+                    
+                    <div style="text-align: right; margin-top: 35px; padding-top: 20px; border-top: 2px solid #fdfdfd;">
+                        <p style="font-size: 0.9rem; opacity: 0.6; font-weight: 800; text-transform: uppercase;">Total da Compra</p>
+                        <h3 style="font-family: var(--font-title); font-size: 3rem; color: var(--title-color);">R$ {{ total_carrinho }}</h3>
+                        
+                        <button id="btnFinalizar" class="btn-finalizar">
+                            <span class="btn-text">FINALIZAR PEDIDO</span>
+                            <i class="fas fa-check check-icon"></i>
+                        </button>
+                    </div>
+                {% else %}
+                    <div style="text-align: center; padding: 80px 0;">
+                        <i class="fas fa-shopping-bag" style="font-size: 4rem; color: #eee; margin-bottom: 20px;"></i>
+                        <p style="color: #bbb; font-weight: 600;">Seu carrinho ainda está vazio!</p>
+                        <a href="/cardapio" style="display: inline-block; margin-top: 20px; color: var(--accent-color); font-weight: 800; text-decoration: none;">Ver cardápio agora →</a>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="suggestions-area">
+                <h3 class="section-title" style="font-size: 1.8rem; border: none; margin-bottom: 15px;">Aproveite e leve também:</h3>
+                <div class="suggestions-grid">
+                    {% for doce in sugestoes %}
+                    <a href="/cardapio" class="mini-card">
+                        <div class="mini-img">
+                            {% if doce.imagem_url %}
+                                <img src="{{ doce.imagem_url }}" alt="{{ doce.nome }}">
+                            {% else %}
+                                <span style="font-size: 2rem;">🍭</span>
+                            {% endif %}
+                        </div>
+                        <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 4px;">{{ doce.nome }}</div>
+                        <div style="color: var(--accent-color); font-weight: 800;">R$ {{ doce.preco }}</div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Lógica de esconder a navbar ao rolar
+            let lastScrollTop = 0;
+            const navWrapper = document.getElementById('navbar-wrapper');
+
+            window.addEventListener('scroll', function() {
+                let st = window.pageYOffset || document.documentElement.scrollTop;
+                if (st > lastScrollTop && st > 100) {
+                    navWrapper.classList.add('nav-hidden');
+                } else {
+                    navWrapper.classList.remove('nav-hidden');
+                }
+                lastScrollTop = st <= 0 ? 0 : st;
+            }, { passive: true });
+
+            // 2. Lógica Corrigida do Botão Finalizar
+            const btn = document.getElementById('btnFinalizar');
+            if (btn) {
+                btn.addEventListener('click', function() {
+                    // Inicia a animação CSS
+                    this.classList.add('success');
+                    
+                    // Pequeno atraso para a animação completar visualmente
+                    setTimeout(() => {
+                        alert("Pedido realizado com sucesso! Em breve você receberá suas delícias.");
+                    }, 700);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

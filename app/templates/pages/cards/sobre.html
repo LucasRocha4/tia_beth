@@ -1,8 +1,8 @@
 <style>
     /* Container relativo para posicionar o bolo absoluto dentro dele */
     #card-sobre {
-        /* Garante que o bolo não saia "voando" para fora do card */
         overflow: visible; 
+        position: relative; /* Garante que o absoluto se baseie no card */
     }
 
     /* Layout do Texto */
@@ -43,9 +43,10 @@
     /* --- O BOLO NO CANTO (CSS ART) --- */
     .cake-corner-wrapper {
         position: absolute;
-        top: -40px;
-        right: -30px;
-        /* Pequeno e na Diagonal */
+        /* --- AJUSTE AQUI --- */
+        top: 40px;    /* Mudado de -40px para 40px para descer o bolo */
+        right: 20px;  /* Ajustado para dentro do card */
+        /* ------------------ */
         transform: rotate(15deg) scale(0.6); 
         cursor: pointer;
         z-index: 20;
@@ -53,7 +54,7 @@
     }
 
     .cake-corner-wrapper:active {
-        transform: rotate(15deg) scale(0.55); /* Leve aperto ao clicar */
+        transform: rotate(15deg) scale(0.55);
     }
 
     /* O Desenho do Bolo */
@@ -61,11 +62,9 @@
         width: 120px;
         height: 100px;
         position: relative;
-        /* Transição suave para as mordidas */
         transition: -webkit-mask-image 0.2s, mask-image 0.2s;
     }
 
-    /* Massa e Recheio */
     .cake-base {
         width: 100%;
         height: 70px;
@@ -85,7 +84,6 @@
         top: 50%;
     }
 
-    /* Cobertura */
     .icing-top {
         width: 130px;
         height: 30px;
@@ -107,15 +105,11 @@
     }
 
     /* --- AS MORDIDAS (MÁSCARAS) --- */
-    /* A mágica acontece aqui: usamos gradientes radiais para criar "buracos" */
-    
-    /* Estado 1: Uma mordida no canto */
     .cake-art.bite-1 {
         -webkit-mask-image: radial-gradient(circle at 100% 0%, transparent 25%, black 26%);
         mask-image: radial-gradient(circle at 100% 0%, transparent 25%, black 26%);
     }
 
-    /* Estado 2: Duas mordidas */
     .cake-art.bite-2 {
         -webkit-mask-image: 
             radial-gradient(circle at 100% 0%, transparent 25%, black 26%),
@@ -123,24 +117,17 @@
         mask-image: 
             radial-gradient(circle at 100% 0%, transparent 25%, black 26%),
             radial-gradient(circle at 100% 60%, transparent 30%, black 31%);
-        /* Para combinar multiplas mascaras: */
         mask-composite: exclude; 
         -webkit-mask-composite: destination-out;
     }
 
-    /* Estado 3: Três mordidas (quase acabou) */
     .cake-art.bite-3 {
-        -webkit-mask-image: 
-            radial-gradient(circle at 90% 10%, transparent 35%, black 36%),
-            radial-gradient(circle at 90% 70%, transparent 35%, black 36%),
-            radial-gradient(circle at 20% 20%, transparent 30%, black 31%);
-        mask-image: ...; /* Simplificado para brevidade, o JS controla melhor se escondermos */
-        opacity: 0.5;
+        opacity: 0;
+        transform: scale(0);
     }
 
-    /* MIGALHAS (Aparecem no final) */
     .crumbs {
-        display: none; /* Escondido por padrão */
+        display: none;
         font-size: 2rem;
         color: var(--title-color);
         position: absolute;
@@ -149,22 +136,6 @@
         transform: rotate(-15deg);
     }
     .crumbs.show { display: block; animation: fade-in 0.5s; }
-
-    /* Dica Flutuante */
-    .eat-me-hint {
-        position: absolute;
-        top: -50px;
-        right: 0px;
-        font-size: 0.7rem;
-        font-family: 'Montserrat', sans-serif;
-        background: #fff;
-        padding: 2px 8px;
-        border-radius: 10px;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        transform: rotate(15deg);
-        pointer-events: none;
-        opacity: 0.8;
-    }
 
     @keyframes fade-in { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
 </style>
@@ -186,7 +157,6 @@
     </div>
 
     <div class="cake-corner-wrapper" onclick="takeBite(this)">
-        
         <div class="cake-art" id="the-cake">
             <div class="icing-top"></div>
             <div class="cherry-top"></div>
@@ -206,34 +176,28 @@
         function takeBite(wrapper) {
             const cake = wrapper.querySelector('#the-cake');
             const crumbs = wrapper.querySelector('#the-crumbs');
-            const hint = wrapper.querySelector('.eat-me-hint');
 
             biteCount++;
 
-            // Som de mordida (opcional visualmente: o bolo treme)
+            // Efeito visual de tremor
             wrapper.style.transform = "rotate(15deg) scale(0.55)";
             setTimeout(() => wrapper.style.transform = "rotate(15deg) scale(0.6)", 100);
 
             if (biteCount === 1) {
                 cake.classList.add('bite-1');
-                hint.innerText = "Nham!";
             } else if (biteCount === 2) {
                 cake.classList.add('bite-2');
-                hint.innerText = "Mais!";
             } else if (biteCount === 3) {
-                // Última mordida: some o bolo, aparecem migalhas
                 cake.style.opacity = '0';
                 cake.style.transform = 'scale(0)';
                 crumbs.classList.add('show');
-                hint.innerText = "Acabou :(";
             } else {
-                // Reset (opcional, se quiser que o bolo volte)
+                // Reset
                 biteCount = 0;
                 cake.classList.remove('bite-1', 'bite-2');
                 cake.style.opacity = '1';
                 cake.style.transform = 'scale(1)';
                 crumbs.classList.remove('show');
-                hint.innerText = "Me coma!";
             }
         }
     </script>

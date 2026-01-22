@@ -1,51 +1,49 @@
 {% load static %}
 
 <style>
-    /* Variáveis locais */
     :root {
         --title-color: #763233;
         --bg-color: #F9E4E6;
     }
 
-    /* --- NOVO: BARRA DE TÍTULO CENTRALIZADA --- */
+    /* --- LÓGICA DE SUMIR AO SCROLL --- */
+    .navbar-header, .hamburger-menu {
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s !important;
+    }
+
+    .nav-hidden {
+        transform: translateY(-100px);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* --- BARRA DE TÍTULO --- */
     .navbar-header {
         position: fixed;
         top: 0;
         left: 0;
         width: 100%;
-        height: 80px; /* Altura da área do menu */
+        height: 80px;
         display: flex;
-        justify-content: center; /* Centraliza horizontalmente */
-        align-items: center; /* Centraliza verticalmente */
-        z-index: 9980; /* Fica abaixo do Hambúrguer (9999) e Overlay (9990) */
-        pointer-events: none; /* Permite clicar através da área vazia, exceto no link */
+        justify-content: center;
+        align-items: center;
+        z-index: 9980;
+        pointer-events: none;
     }
 
     .brand-logo {
-        font-family: sans-serif; /* Ou sua fonte personalizada */
+        font-family: sans-serif;
         font-size: 2rem;
         font-weight: 800;
-        color: var(--title-color, #763233);
+        color: var(--title-color);
         text-decoration: none;
         text-transform: uppercase;
         letter-spacing: 0.2rem;
-        pointer-events: auto; /* Reativa o clique no texto */
-        transition: transform 0.3s ease, opacity 0.3s;
+        pointer-events: auto;
         cursor: pointer;
     }
 
-    .brand-logo:hover {
-        transform: scale(1.05);
-        opacity: 0.9;
-    }
-
-    /* Ocultar o Título quando o menu abrir (opcional, remova se quiser que apareça sempre) */
-    .overlay-active ~ .navbar-header {
-        /* opacity: 0; */ /* Descomente se quiser que o texto suma quando o menu abrir */
-    }
-
-    /* --- FIM DO NOVO CSS --- */
-
+    /* --- HAMBÚRGUER --- */
     .hamburger-menu {
         position: fixed;
         top: 25px; 
@@ -57,18 +55,18 @@
     .menu-bar1, .menu-bar2, .menu-bar3 {
         width: 35px;
         height: 3px;
-        background-color: var(--title-color, #763233);
+        background-color: var(--title-color);
         margin: 6px 0;
         transition: 0.4s;
         border-radius: 2px;
     }
-
     .menu-bar2 { width: 25px; margin-left: auto; }
 
-    .hamburger-menu.active .menu-bar1 { transform: rotate(-45deg) translate(-8px, 6px); background-color: var(--title-color); }
+    .hamburger-menu.active .menu-bar1 { transform: rotate(-45deg) translate(-8px, 6px); }
     .hamburger-menu.active .menu-bar2 { opacity: 0; }
-    .hamburger-menu.active .menu-bar3 { transform: rotate(45deg) translate(-8px, -6px); background-color: var(--title-color); }
+    .hamburger-menu.active .menu-bar3 { transform: rotate(45deg) translate(-8px, -6px); }
 
+    /* --- OVERLAY --- */
     .overlay {
         z-index: 9990;
         position: fixed;
@@ -77,7 +75,7 @@
         width: 100vw;
         height: 100vh;
         height: 100svh; 
-        background-color: var(--bg-color, #F9E4E6); 
+        background-color: var(--bg-color); 
         transform: translateX(-100%); 
         transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
     }
@@ -85,69 +83,48 @@
     .overlay-active { transform: translateX(0); }
 
     nav { width: 100%; height: 100%; }
-
     nav ul {
         height: 100%;
         width: 100%;
         list-style: none;
-        padding: 0;
-        margin: 0;
         display: flex;
         flex-direction: column; 
     }
 
     nav ul li {
         flex: 1; 
-        width: 100%;
         display: flex;
         align-items: center;
         justify-content: center;
         transform: translateX(-100%); 
-        border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-        padding: 0; 
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
     }
 
+    /* Cores das faixas do menu */
     nav li:nth-of-type(1) { background-color: #eebec3; } 
     nav li:nth-of-type(2) { background-color: #f4d1d5; } 
     nav li:nth-of-type(3) { background-color: #F9E4E6; } 
 
     nav li a {
-        color: var(--title-color, #763233); 
+        color: var(--title-color); 
         text-decoration: none;
         text-transform: uppercase;
         letter-spacing: 0.2rem;
-        font-size: 2.5rem; 
+        font-size: 2.2rem; 
         font-weight: 800;
-        transition: all 0.3s;
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
-        gap: 15px;
+        gap: 10px;
         width: 100%;
         height: 100%;
-        cursor: pointer;
+        justify-content: center;
     }
 
-    nav li a i { 
-        font-size: 3.5rem; 
-        margin-bottom: 5px; 
-        transition: transform 0.3s;
-    }
-
-    nav li a:hover {
-        transform: scale(1.05);
-        text-shadow: 0 5px 15px rgba(118, 50, 51, 0.15);
-    }
-    
-    nav li a:hover i { transform: translateY(-5px); }
+    nav li a i { font-size: 3rem; }
 
     .slide-in { animation: slide-in 0.5s forwards; }
     .slide-out { animation: slide-out 0.4s forwards; }
-
-    .delay-1 { animation-delay: 0.1s; }
-    .delay-2 { animation-delay: 0.2s; }
-    .delay-3 { animation-delay: 0.3s; }
 
     @keyframes slide-in {
         from { transform: translateX(-100%); opacity: 0; }
@@ -158,54 +135,40 @@
         from { transform: translateX(0); opacity: 1; }
         to { transform: translateX(-100%); opacity: 0; }
     }
-    
-    @media (max-width: 768px) {
-        .hamburger-menu { top: 20px; right: 20px; }
-        /* Ajuste do tamanho do texto Tia Beth no mobile */
-        .brand-logo { font-size: 1.5rem; }
-        nav li a { font-size: 1.8rem; }
-        nav li a i { font-size: 2.5rem; }
-    }
 </style>
 
-<div class="navbar-header">
+<div class="navbar-header" id="navbar-header">
     <a href="{% url 'home' %}" class="brand-logo">TIA BETH</a>
 </div>
+
 <div class="overlay" id="overlay">
     <nav>
         <ul>
-            {% if user.is_authenticated %}
-            <li class="nav-item delay-1" style="background-color: #eebec3;">
-                    <a href="#" style="font-size: 1.5rem; pointer-events: none;">
-                       Olá, {{ user.username }}
+            <li class="nav-item">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'profile_page' %}" onclick="toggleNav()">
+                        <i class="fas fa-user-heart"></i>
+                        Olá, {{ user.username }}
                     </a>
-                </li>
-                 <li class="nav-item delay-2" style="background-color: #f4d1d5;">
-                    <form action="{% url 'logout' %}" method="post" style="width:100%; height:100%;">
-                        {% csrf_token %}
-                        <button type="submit" style="width:100%; height:100%; background:none; border:none; cursor:pointer;">
-                            <a style="pointer-events: none;">Sair</a>
-                        </button>
-                    </form>
-                </li>
-            {% else %}
-            <li class="nav-item delay-1">
-                <a href="{% url 'registering' %}" onclick="toggleNav()">
-                    <i class="fas fa-user-circle"></i>
-                    Login
+                {% else %}
+                    <a href="{% url 'registering' %}" onclick="toggleNav()">
+                        <i class="fas fa-user-circle"></i>
+                        Entrar
+                    </a>
+                {% endif %}
+            </li>
+
+            <li class="nav-item">
+                <a href="/cardapio" onclick="toggleNav()">
+                    <i class="fas fa-utensils"></i>
+                    Cardápio
                 </a>
             </li>
-            {% endif %}
-            <li class="nav-item delay-2">
-                <a href="#" onclick="toggleNav()">
-                    <i class="fas fa-shopping-basket"></i>
-                    Carrinho
-                </a>
-            </li>
-            <li class="nav-item delay-3">
-                <a href="#" onclick="toggleNav()">
+
+            <li class="nav-item">
+                <a href="{% url 'profile_page' %}" onclick="toggleNav()">
                     <i class="fas fa-id-card-alt"></i>
-                    Perfil
+                    Meu Perfil
                 </a>
             </li>
         </ul>
@@ -220,6 +183,7 @@
 
 <script>
     const hamburgerMenu = document.querySelector("#hamburger-menu");
+    const navbarHeader = document.querySelector("#navbar-header");
     const overlay = document.querySelector("#overlay");
     const navItems = document.querySelectorAll(".nav-item");
 
@@ -228,10 +192,13 @@
         overlay.classList.toggle("overlay-active");
 
         if (overlay.classList.contains("overlay-active")) {
-            navItems.forEach((nav) => {
+            navItems.forEach((nav, i) => {
                 nav.classList.remove("slide-out");
                 nav.classList.add("slide-in");
+                nav.style.animationDelay = `${(i + 1) * 0.1}s`;
             });
+            navbarHeader.classList.remove("nav-hidden");
+            hamburgerMenu.classList.remove("nav-hidden");
         } else {
             navItems.forEach((nav) => {
                 nav.classList.remove("slide-in");
@@ -239,7 +206,23 @@
             });
         }
     }
-    
-    hamburgerMenu.removeEventListener("click", toggleNav);
+
     hamburgerMenu.addEventListener("click", toggleNav);
+
+    // LÓGICA DO SCROLL
+    let lastScrollTop = 0;
+    window.addEventListener('scroll', function() {
+        if (overlay.classList.contains("overlay-active")) return;
+
+        let st = window.pageYOffset || document.documentElement.scrollTop;
+        
+        if (st > lastScrollTop && st > 100) {
+            navbarHeader.classList.add("nav-hidden");
+            hamburgerMenu.classList.add("nav-hidden");
+        } else {
+            navbarHeader.classList.remove("nav-hidden");
+            hamburgerMenu.classList.remove("nav-hidden");
+        }
+        lastScrollTop = st <= 0 ? 0 : st;
+    }, { passive: true });
 </script>

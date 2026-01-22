@@ -1,9 +1,37 @@
+{% load static %}
+<style>
+    /* Estilização para garantir que a foto da tia fique circular e bonita */
+    .avatar-img {
+        width: 120px; 
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        /* Note: certifique-se que --white-alpha está definida no :root do seu CSS principal */
+        border: 4px solid rgba(255, 255, 255, 0.5); 
+        box-shadow: 0 4px 15px rgba(118, 50, 51, 0.1);
+        margin-bottom: 15px;
+    }
+
+    .split-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+</style>
+
 <section class="page-card">
-    <h2>A Fundadora</h2>
+    <h2 style="font-family: var(--font-title); font-size: 3rem; margin-bottom: 20px;">A Fundadora</h2>
+    
     <div class="split-content">
-        <div class="avatar"><i class="fas fa-user-circle"></i></div>
-        <div>
-            <p><strong>Dona Elizabeth</strong> transforma ingredientes simples em magia na cozinha.</p>
+        <div class="avatar">
+            <img src="{% static 'tia.jpg' %}" alt="Dona Elizabeth" class="avatar-img">
+        </div>
+        
+        <div style="max-width: 400px; text-align: center;">
+            <p style="font-size: 1.1rem; line-height: 1.6;">
+                <strong>Dona Elizabeth</strong> transforma ingredientes simples em magia na cozinha desde o início da nossa jornada.
+            </p>
         </div>
     </div>
 </section>
